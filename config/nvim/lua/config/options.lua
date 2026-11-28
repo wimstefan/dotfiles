@@ -36,12 +36,12 @@ vim.opt.listchars = {
   extends = '>',
   precedes = '<'
 }
-vim.opt.winborder = require('config.ui').borders
-vim.opt.pumborder = require('config.ui').borders
+vim.opt.winborder = require('config.visuals').borders
+vim.opt.pumborder = require('config.visuals').borders
 vim.opt.previewpopup = {
   width = 10,
   height = 60,
-  border = require('config.ui').borders
+  border = require('config.visuals').borders
 }
 
 vim.opt.messagesopt:append({

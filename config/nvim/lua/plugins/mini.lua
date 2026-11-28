@@ -77,7 +77,7 @@ require('mini.notify').setup({
 })
 require('mini.pick').setup({
   window = {
-    prompt_prefix =  ' ' .. require('config.ui').icons.diagnostics[4] .. ' '
+    prompt_prefix =  ' ' .. require('config.visuals').icons.diagnostics[4] .. ' '
   }
 })
 require('mini.extra').setup()

@@ -58,7 +58,7 @@ msgs.set_pos = function(target)
       anchor = 'NE',
       row = 1,
       col = vim.o.columns - 1,
-      border = require('config.ui').borders
+      border = require('config.visuals').borders
     })
   end
 end

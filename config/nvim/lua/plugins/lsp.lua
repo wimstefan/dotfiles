@@ -20,11 +20,11 @@ vim.diagnostic.config({
   },
   signs = {
     text = {
-      [1] = require('config.ui').icons.diagnostics[1],
-      [2] = require('config.ui').icons.diagnostics[2],
-      [3] = require('config.ui').icons.diagnostics[3],
-      [4] = require('config.ui').icons.diagnostics[4],
-      [5] = require('config.ui').icons.diagnostics[5]
+      [1] = require('config.visuals').icons.diagnostics[1],
+      [2] = require('config.visuals').icons.diagnostics[2],
+      [3] = require('config.visuals').icons.diagnostics[3],
+      [4] = require('config.visuals').icons.diagnostics[4],
+      [5] = require('config.visuals').icons.diagnostics[5]
     },
     linehl = {
       [vim.diagnostic.severity.ERROR] = 'DiagnosticError',

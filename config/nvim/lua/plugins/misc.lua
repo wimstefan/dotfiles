@@ -6,7 +6,7 @@ vim.api.nvim_create_autocmd('UiEnter', {
   callback = function()
     require('yazi').setup({
       open_for_directories = false,
-      yazi_floating_window_border = require('config.ui').borders
+      yazi_floating_window_border = require('config.visuals').borders
     })
     vim.keymap.set('n', '<Leader>y', '<Cmd>Yazi<CR>', { desc = 'Open yazi at the current file' })
     vim.keymap.set('n', '<Leader>yw', '<Cmd>Yazi cwd<CR>', { desc = "Open the file manager in nvim's working directory" })

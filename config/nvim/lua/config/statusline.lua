@@ -130,7 +130,7 @@ end
 local function git_diff_added()
   local added = get_git_diff('added')
   if added > 0 then
-    return string.format('%%#GitSignsAdd#%s%s%%*', require('config.ui').icons.git.added, added)
+    return string.format('%%#GitSignsAdd#%s%s%%*', require('config.visuals').icons.git.added, added)
   end
 
   return ''
@@ -140,7 +140,7 @@ end
 local function git_diff_changed()
   local changed = get_git_diff('changed')
   if changed > 0 then
-    return string.format('%%#GitSignsChange#%s%s%%*', require('config.ui').icons.git.modified, changed)
+    return string.format('%%#GitSignsChange#%s%s%%*', require('config.visuals').icons.git.modified, changed)
   end
 
   return ''
@@ -150,7 +150,7 @@ end
 local function git_diff_removed()
   local removed = get_git_diff('removed')
   if removed > 0 then
-    return string.format('%%#GitSignsDelete#%s%s%%*', require('config.ui').icons.git.removed, removed)
+    return string.format('%%#GitSignsDelete#%s%s%%*', require('config.visuals').icons.git.removed, removed)
   end
 
   return ''
