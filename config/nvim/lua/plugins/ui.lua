@@ -32,7 +32,7 @@ ui2.enable({
   }
 })
 
--- Set location of msg window to upper right corner
+-- - Set location of msg window to upper right corner
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'msg',
   callback = function()
@@ -63,7 +63,7 @@ msgs.set_pos = function(target)
   end
 end
 
--- LSP progress
+-- - LSP progress
 local progress = vim.defaulttable()
 vim.api.nvim_create_autocmd('LspProgress', {
   callback = function(ev)
@@ -118,17 +118,22 @@ else
 end
 
 vim.pack.add({
-  { src = 'https://github.com/delphinus/md-render.nvim' }
+  { src = 'https://github.com/ETieppo/scaled_markdown.nvim' }
 })
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'markdown',
-  callback = function()
-    vim.cmd('MdRender toggle')
-    vim.cmd('MdRender auto on')
-  end
+require('scaled_markdown').setup({
+  renderer = 'plain',
+  mods = {
+    heading = {
+      h1 = { plain = { icon = '󰉫' }, colors = { '#008787', '#eeeeee' }, style = 'pill' },
+      h2 = { plain = { icon = '󰉬' }, colors = { '#00afd7', '#eeeeee' }, style = 'pill' },
+      h3 = { plain = { icon = '󰉭' }, colors = { '#af5fff', '#eeeeee' }, style = 'pill' },
+      h4 = { plain = { icon = '󰉮' }, colors = { '#ffd700', '#eeeeee' }, style = 'pill' },
+      h5 = { plain = { icon = '󰉯' }, colors = { '#ff00af', '#eeeeee' }, style = 'pill' },
+      h6 = { plain = { icon = '󰉰' }, colors = { '#00ffff', '#eeeeee' }, style = 'pill' }
+    }
+  }
 })
-vim.keymap.set('n', ',tm', function() require('md-render').preview.auto_toggle() end, { desc = 'Toggle Markdown' })
-vim.keymap.set('n', ',tms', function() require('md-render').preview.split({ mods = { vertical = true } }) end, { desc = 'Toggle Split Markdown' })
+vim.keymap.set('n', ',tm', function() require('scaled_markdown').toggle() end, { desc = 'Toggle Markdown' })
 
 vim.pack.add({
   { src = 'https://github.com/folke/twilight.nvim' }
