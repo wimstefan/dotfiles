@@ -105,10 +105,12 @@ vim.opt.complete:append({
 vim.opt.completeopt = {
   'menuone',
   'popup',
-  'noselect',
+  'noinsert',
   'nosort',
   'fuzzy',
-  'pathopt'
+  'pathopt',
+  'preselect',
+  'preview'
 }
 
 vim.opt.wildmode = {
