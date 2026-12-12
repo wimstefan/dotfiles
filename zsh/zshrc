@@ -874,7 +874,6 @@ if type zoxide &> /dev/null; then
   export _ZO_ECHO='1'
   eval "$(zoxide init zsh)"
 fi
-[ -f $ZDOTDIR/external/forgit.git/forgit.plugin.zsh ] && source $ZDOTDIR/external/forgit.git/forgit.plugin.zsh
 if [[ -f $ZDOTDIR/external/zsh-autosuggestions.git/zsh-autosuggestions.zsh ]]; then
   zmodload zsh/zpty
   source $ZDOTDIR/external/zsh-autosuggestions.git/zsh-autosuggestions.zsh
