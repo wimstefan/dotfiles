@@ -68,46 +68,20 @@ end)
 -- {{{1 Colour configuration
 -- see https://github.com/wez/wezterm/issues/2376#issuecomment-1208816450
 local scheme_pool = {
-  catppuccin_frappe = 'catppuccin_frappe',
-  catppuccin_latte = 'catppuccin_latte',
-  catppuccin_macchiato = 'catppuccin_macchiato',
-  catppuccin_mocha = 'catppuccin_mocha',
-  atelier_cave_base16 = 'Atelier Cave (base16)',
-  atelier_cave_light_base16 = 'Atelier Cave Light (base16)',
-  galaxy_dark = 'galaxy_dark',
-  galaxy_light = 'galaxy_light',
   cyberdream_dark = 'cyberdream',
   cyberdream_light = 'cyberdream-light',
-  github_dark = 'Github Dark',
-  github_light = 'Github (base16)',
-  seoulbones_dark = 'seoulbones_dark',
-  seoulbones_light = 'seoulbones_light',
-  base16_tokyo_city_terminal_dark = 'base16-tokyo-city-terminal-dark',
-  base16_tokyo_city_terminal_light = 'base16-tokyo-city-terminal-light',
-  tokyonight_moon = 'tokyonight_moon',
-  tokyonight_night = 'tokyonight_night',
-  tokyonight_storm = 'tokyonight_storm',
-  tokyonight_day = 'tokyonight_day',
-  my_rose_pine = 'my_rose_pine',
-  my_rose_pine_moon = 'my_rose_pine_moon',
-  my_rose_pine_dawn = 'my_rose_pine_dawn'
+  teide_dark = 'teide_dark',
+  teide_darker = 'teide_darker',
+  teide_dimmed = 'teide_dimmed',
+  teide_light = 'teide_light',
 }
-local selected_scheme = scheme_pool.cyberdream_dark
+local selected_scheme = scheme_pool.teide_dark
 local colour_dir = os.getenv('XDG_CONFIG_HOME') .. '/wezterm/colours/'
-local opacity
-local scheme
-if string.match(selected_scheme, '^base16') then
-  scheme = wez.color.load_base16_scheme(colour_dir .. selected_scheme .. '.yaml')
-elseif string.match(selected_scheme, '^catppuccin_') or string.match(selected_scheme, '^tokyonight_') or string.match(selected_scheme, '^galaxy_') then
-  scheme = wez.color.load_scheme(colour_dir .. selected_scheme .. '.toml')
-elseif string.match(selected_scheme, '^cyberdream') then
+local opacity, scheme
+if string.match(selected_scheme, '^cyberdream') then
   scheme = require('colours/' .. selected_scheme)
-elseif string.match(selected_scheme, 'my_rose_pine$') then
-  scheme = require('colours/rose_pine').colors()
-elseif string.match(selected_scheme, 'my_rose_pine_moon$') then
-  scheme = require('colours/rose_pine_moon').colors()
-elseif string.match(selected_scheme, 'my_rose_pine_dawn$') then
-  scheme = require('colours/rose_pine_dawn').colors()
+elseif string.match(selected_scheme, '^teide') then
+  scheme = wez.color.load_scheme(colour_dir .. selected_scheme .. '.toml')
 else
   scheme = wez.get_builtin_color_schemes()[selected_scheme]
 end
