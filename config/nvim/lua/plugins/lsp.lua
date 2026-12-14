@@ -237,7 +237,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
       { desc = 'LSP: list workspace folders' }, opts)
     if client:supports_method('textDocument/codeAction', event.buf) then
       require('plugins.lightbulb').attach_lightbulb(event.buf, client)
-      vim.keymap.set({ 'n', 'v' }, ',lca', function() require('actions-preview').code_actions() end,
+      vim.keymap.set({ 'n', 'v' }, ',lca', function() vim.lsp.buf.code_action() end,
         { desc = 'LSP: code actions' }, opts)
       lsp_messages = lsp_messages .. 'code actions' .. lsp_msg_sep
     end
@@ -315,10 +315,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
     -- messages
     vim.notify(lsp_messages, vim.log.levels.INFO, { title = '[LSP]' })
   end
-})
-
-vim.pack.add({
-  { src = 'https://github.com/aznhe21/actions-preview.nvim' }
 })
 
 vim.pack.add({
