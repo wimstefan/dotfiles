@@ -56,11 +56,6 @@ require('mini.indentscope').setup({
   symbol = '┊'
 })
 require('mini.jump').setup()
-require('mini.jump2d').setup({
-  view = {
-    dim = true
-  }
-})
 require('mini.notify').setup({
   content = {
     sort = function(notif_arr)
