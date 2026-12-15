@@ -52,6 +52,45 @@ local function progress_status()
 end
 
 --- @return string
+local function multicursor_status()
+  local ok, mc = pcall(require, 'vim._core.mcursor')
+  if not ok or not mc.active() then
+    return ''
+  end
+
+  local ns = vim.api.nvim_create_namespace('nvim.multicursor')
+  local marks = vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, {})
+
+  local cur = vim.api.nvim_win_get_cursor(0) -- {row (1-based), col (0-based)}
+  local positions = { { cur[1] - 1, cur[2] } }
+  local last = vim.api.nvim_buf_line_count(0)
+
+  for _, m in ipairs(marks) do
+    if m[2] < last then -- skip stale marks
+      positions[#positions + 1] = { m[2], m[3] } -- {row0, col0}
+    end
+  end
+
+  table.sort(positions, function(a, b)
+    return a[1] < b[1] or (a[1] == b[1] and a[2] < b[2])
+  end)
+
+  local uniq, current = {}, 1
+  local crow, ccol = cur[1] - 1, cur[2]
+  for _, p in ipairs(positions) do
+    local prev = uniq[#uniq]
+    if not (prev and prev[1] == p[1] and prev[2] == p[2]) then
+      uniq[#uniq + 1] = p
+      if p[1] == crow and p[2] == ccol then
+        current = #uniq
+      end
+    end
+  end
+
+  return ('MC:%d/%d '):format(current, #uniq) -- current/total
+end
+
+--- @return string
 local function search_count()
   local count = vim.fn.searchcount()
   if vim.tbl_isempty(count) or count.total == 0 then
@@ -275,6 +314,7 @@ StatusLine.active = function()
     vim.diagnostic.status(),
     lsp_active(),
     lsp_clients(),
+    multicursor_status(),
     search_count(),
     filetype(),
     ' ▊',
