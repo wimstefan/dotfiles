@@ -106,6 +106,7 @@ vim.opt.completeopt = {
   'menuone',
   'popup',
   'noinsert',
+  'noselect',
   'nosort',
   'fuzzy',
   'pathopt',
