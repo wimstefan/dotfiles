@@ -50,7 +50,6 @@ vim.api.nvim_create_autocmd('FileType', {
 local msgs = require('vim._core.ui2.messages')
 local orig_set_pos = msgs.set_pos
 msgs.set_pos = function(target)
-  local ui2 = require('vim._core.ui2')
   orig_set_pos(target)
   if (target == 'msg' or target == nil) and vim.api.nvim_win_is_valid(ui2.wins.msg) then
     pcall(vim.api.nvim_win_set_config, ui2.wins.msg, {
@@ -116,6 +115,16 @@ if vim.o.background == 'dark' then
 else
   vim.cmd.colorscheme('default')
 end
+
+vim.pack.add({
+  { src = 'https://github.com/sontungexpt/witch-colors' }
+})
+require('witch-colors').setup({
+  style = 'bg',
+  providers = {
+    lsp = { enabled = true }
+  }
+})
 
 vim.pack.add({
   { src = 'https://github.com/ETieppo/scaled_markdown.nvim' }
