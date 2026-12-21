@@ -120,10 +120,7 @@ vim.pack.add({
   { src = 'https://github.com/sontungexpt/witch-colors' }
 })
 require('witch-colors').setup({
-  style = 'bg',
-  providers = {
-    lsp = { enabled = true }
-  }
+  style = 'bg'
 })
 
 vim.pack.add({

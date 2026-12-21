@@ -85,6 +85,11 @@ require('mini.sessions').setup({
 require('mini.starter').setup({
   evaluate_single = true
 })
+require('mini.statuscolumn').setup({
+  content = require('mini.statuscolumn').gen_content.main({
+    { format = '=lfs', sep = ' ▍' }
+  })
+})
 require('mini.surround').setup()
 
 vim.keymap.set('n', '<Leader>b', function() MiniPick.builtin.buffers() end, { desc = 'Mini: buffers' })
