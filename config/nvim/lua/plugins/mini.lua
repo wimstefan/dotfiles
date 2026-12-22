@@ -55,7 +55,6 @@ require('mini.indentscope').setup({
   },
   symbol = '┊'
 })
-require('mini.jump').setup()
 require('mini.notify').setup({
   content = {
     sort = function(notif_arr)
